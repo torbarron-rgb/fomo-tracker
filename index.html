@@ -1,105 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FOMO</title><link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FOMO"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f6f7f9">
-<style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#0a0a0a;--ink2:#1a1a1a;--mute:#6b7280;--mute2:#9ca3af;--line:#e5e7eb;--line2:#f0f1f3;--up:#15803d;--dn:#dc2626;--r:16px}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink2);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
-main{max-width:640px;margin:0 auto;padding:18px 16px 28px}
-/* Header */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 16px}
-.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
-h1{font-size:20px;margin:0;font-weight:650;letter-spacing:-.2px;color:var(--ink)}
-.brand small{font-size:12.5px;color:var(--mute)}
-.ctl{display:flex;gap:8px;align-items:center}
-.live{font-size:12.5px;color:var(--mute);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e22;animation:p 2.4s ease-in-out infinite;flex:none}
-.dot.off{background:#f59e0b;box-shadow:0 0 0 3px #f59e0b22;animation:none}@keyframes p{50%{opacity:.45}}
-button{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:550;color:var(--ink2);cursor:pointer;white-space:nowrap;min-width:84px;-webkit-tap-highlight-color:transparent}
-button:hover{background:#fafafa}button:active{background:#f3f4f6}
-/* Cards */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px}
-.hero{padding:22px 20px 20px}
-.lbl,.tlabel{font-size:12px;color:var(--mute);font-weight:550;letter-spacing:.1px}
-.big{font-size:44px;font-weight:650;letter-spacing:-1.2px;margin:8px 0 10px;line-height:1.05;color:var(--ink)}
-.netline{font-size:14.5px;font-weight:550;line-height:1.4;color:var(--ink2)}
-.netline .up,.netline .dn{display:inline-block;padding:2px 8px;border-radius:6px;margin-right:4px}
-.netline .up{color:var(--up);background:#f0fdf4}.netline .dn{color:var(--dn);background:#fef2f2}
-.netline .dim{color:var(--mute);font-weight:450}
-/* Metrics */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
-.tile{background:var(--card);padding:14px 16px 15px;min-width:0;display:flex;flex-direction:column}
-.tile.wide{grid-column:span 2}
-.tval{display:block;font-size:21px;font-weight:600;letter-spacing:-.4px;margin-top:5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tsub{display:block;font-size:12.5px;line-height:1.45;margin-top:4px;color:var(--mute)}
-.tsub:empty{display:none}
-.tsub.ready,.tsub.low{font-weight:550}
-.tsub.ready{color:var(--up)}.tsub.low{color:var(--dn)}
-.up{color:var(--up)}.dn{color:var(--dn)}
-/* Sections */
-.hdrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h2{font-size:15px;font-weight:600;margin:0;letter-spacing:-.1px;color:var(--ink)}
-.count{font-size:12.5px;color:var(--mute);white-space:nowrap;background:#f3f4f6;border-radius:6px;padding:2px 8px}
-.hdsub{font-size:12.5px;color:var(--mute2);margin:3px 0 6px}
-.sec-hd{padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:2px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line2);text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
-.row:first-of-type{border-top:0}
-.row:active{opacity:.7}
-.row img,.ph{width:36px;height:36px;border-radius:50%;background:#f3f4f6;border:1px solid var(--line2);flex:none;object-fit:cover}
-.mid{flex:1;min-width:0}
-.sym{font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub{font-size:12.5px;color:var(--mute);line-height:1.45}
-#list>.sub,#copylist>.sub,#actlist>.sub{padding:12px 0}
-.r{text-align:right;flex:none}
-.val{font-weight:600;font-size:15px;color:var(--ink)}
-.cb{font-size:12px;color:var(--mute2);margin-top:2px;white-space:nowrap}
-.cb.g,.cb.d{font-weight:550;color:var(--up)}.cb.d{color:var(--dn)}
-.tg{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px;margin-top:2px}
-.tg i,.tdot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
-.status{font-size:11.5px;font-weight:550;padding:2px 8px;border-radius:6px;flex:none;border:1px solid transparent}
-.status.live{background:#f0fdf4;color:var(--up);border-color:#dcfce7}
-.status.paused{background:transparent;color:var(--mute2);border-color:var(--line)}
-.tr{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line2)}
-.tr:first-of-type,.tr.first{border-top:0}
-.tr.paused .sym{color:var(--mute);font-weight:550}.tr.paused .sub{color:var(--mute2)}.tr.paused .tdot{opacity:.35}
-.ev{display:flex;justify-content:space-between;gap:14px;font-size:14px;line-height:1.5;padding:11px 0;border-top:1px solid var(--line2);color:var(--ink2)}
-.ev.first{border-top:0}
-.ev time{font-size:12px;color:var(--mute2);white-space:nowrap;flex:none;padding-top:2px;text-align:right}
-.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:13.5px;margin-bottom:12px;display:none;line-height:1.45}
-.foot{font-size:12px;color:var(--mute2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);line-height:1.55}
-.foot:empty{display:none}
-.tw{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;margin-top:10px;line-height:1.45}
-footer{font-size:12px;color:var(--mute2);text-align:center;margin:18px 8px 0;line-height:1.6}
-@media(min-width:560px){main{padding:32px 20px 40px}.tiles{grid-template-columns:repeat(3,1fr)}.tile.wide{grid-column:span 2}.big{font-size:52px}.card{padding:20px 22px}.hero{padding:26px 24px 24px}}
-</style></head><body><main>
-<header class="top"><div class="brand"><h1>FOMO</h1><small>Portfolio tracker</small></div><div class="ctl"><span class="live"><span class="dot" id="dot"></span><span id="upd">Loading…</span></span><button id="ref" type="button">Refresh</button></div></header>
-<div class="warn" id="warn"></div>
+<title>Win back $65</title>
+<meta name="theme-color" content="#0b0c0e">
 
-<section class="card hero">
-<div class="lbl">Total balance</div>
-<div class="big" id="total">—</div>
-<div class="netline" id="netline">— vs deposited</div>
-</section>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FOMO">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<div class="tiles">
-<div class="tile"><span class="tlabel">Deposited</span><b class="tval" id="dep">—</b><span class="tsub">Total funded</span></div>
-<div class="tile"><span class="tlabel">Cash (USDC)</span><b class="tval" id="cash">—</b><span class="tsub low" id="cashready">Checking cash…</span><span class="tsub" id="cashhint"></span></div>
-<div class="tile"><span class="tlabel">Open P&amp;L</span><b class="tval" id="opnl">—</b><span class="tsub">Open positions vs cost</span></div>
-<div class="tile"><span class="tlabel">Realized P&amp;L</span><b class="tval" id="rpnl">—</b><span class="tsub">Closed trades (Dawn)</span></div>
-<div class="tile wide"><span class="tlabel">Best position</span><b class="tval" id="best">—</b><span class="tsub">Return vs cost</span></div>
-</div>
-
-<section class="card"><div class="sec-hd"><div class="hdrow"><h2>Holdings</h2><span class="count" id="tokwrap"><span id="tok">—</span> open</span></div><div class="hdsub" style="margin-bottom:0">Tap a position to open DexScreener</div></div><div id="list"><div class="sub">Loading positions…</div></div><div class="foot">Live on-chain: Solana, BNB Chain, Base and Robinhood (PIZZA). Dust under $0.10 is hidden and not counted in the total.</div></section>
-
-<section class="card"><div class="sec-hd"><div class="hdrow"><h2>Copying</h2><span class="count" id="copyhd">Loading…</span></div></div><div id="copylist"><div class="sub">Loading traders…</div></div><div class="foot" id="copyfoot"></div><div class="tw" id="copywarn" style="display:none"></div></section>
-
-<section class="card"><div class="sec-hd"><h2>Recent activity</h2></div><div id="actlist"><div class="sub">Loading…</div></div></section>
-
-<footer>On-chain data via Jupiter, PublicNode &amp; DexScreener · refreshes every 15s</footer>
-</main><script src="app.js?v=20261030-0820-dustfix"></script></body></html>
+<style>:root{ --bg:#0b0c0e;--card:#15171b;--ink:#f4f5f6;--mute:#8b9098;--mute2:#5c6169; --line:#24272d;--up:#3dd68c;--dn:#f07171;--bar:#3dd68c;--track:#26292f; --next:#e8c27a; } *{box-sizing:border-box} html{-webkit-text-size-adjust:100%;height:100%} body{ margin:0;background:var(--bg);color:var(--ink); font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); } main{max-width:430px;margin:0 auto;padding:28px 20px 40px} .kicker{font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px} .goal{font-size:34px;font-weight:750;letter-spacing:-.8px;line-height:1.1;margin:0 0 22px} .hero{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;margin-bottom:14px} .lbl{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em} .big{font-size:64px;font-weight:750;letter-spacing:-2.2px;line-height:1;margin:6px 0 12px} .of{font-size:16px;font-weight:600;margin:0 0 2px} .to-go{font-size:15px;color:var(--mute);margin:0 0 16px} .bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden} .bar>i{display:block;height:100%;width:0;background:var(--bar);border-radius:99px;min-width:0} .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;margin-bottom:14px} .hold{display:flex;align-items:flex-start;gap:12px} .mono{width:44px;height:44px;border-radius:50%;background:#1e2126;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:750;font-size:16px;flex:none;color:#d9dde3} .hold h2{margin:0;font-size:18px;letter-spacing:-.2px} .hold .sub{color:var(--mute);font-size:13px;margin-top:1px} .hv{margin-left:auto;text-align:right;flex:none} .hv .now{font-size:22px;font-weight:700;letter-spacing:-.5px} .hold-mid{min-width:0;flex:1} .pnl{font-size:13px;font-weight:600;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)} .up{color:var(--up)}.dn{color:var(--dn)} h3{font-size:13px;font-weight:650;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px} .ms{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)} .ms:first-of-type{border-top:0} .ms-l{display:flex;align-items:center;gap:10px;min-width:0} .pip{width:8px;height:8px;border-radius:50%;background:#3a3e46;flex:none} .ms.hit .pip{background:var(--up)} .ms.next .pip{background:var(--next);box-shadow:0 0 0 3px #e8c27a22} .ms-val{font-weight:700;letter-spacing:-.2px} .ms-tag{font-size:12px;color:var(--mute);background:#1e2126;border-radius:99px;padding:2px 8px} .ms-r{font-size:13px;color:var(--mute);white-space:nowrap} .ms.hit .ms-r{color:var(--up)} .ms.next .ms-val{color:var(--ink)} details{margin:6px 0 18px} summary{cursor:pointer;color:var(--mute);font-size:13px;font-weight:600;list-style:none;user-select:none} summary::-webkit-details-marker{display:none} summary:after{content:" ›";color:var(--mute2)} details[open] summary:after{content:" ⌄"} .det{color:var(--mute);font-size:12.5px;line-height:1.6;margin-top:10px} .det code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#c6c9ce;word-break:break-all} .foot{text-align:center;color:var(--mute2);font-size:12px;margin-top:8px} .warn{display:none;background:#2a1f14;color:#e8c27a;border:1px solid #3d3224;border-radius:12px;padding:8px 12px;font-size:12.5px;margin-bottom:12px} @media(min-width:480px){ main{padding:40px 24px 48px} .big{font-size:72px} .goal{font-size:38px} }</style>
+</head>
+<body>
+<main
+  data-mint="Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump"
+  data-qty="39.157551"
+  data-cost="1.36"
+  data-cash="0.0"
+  data-target="67.13"
+  data-price="0.025660603945587196"
+  data-updated="2026-11-30 14:39 Madrid"
+  data-version="20261130-1439-goal65">
+  <p class="kicker">Account goal</p>
+  <h1 class="goal">Win back $65</h1>
+  <div class="warn" id="warn"></div>
+  <section class="hero">
+    <div class="lbl">Current value</div>
+    <div class="big" id="total">$1.00</div>
+    <p class="of" id="of">$1.00 of $67.13</p>
+    <p class="to-go" id="togo">$66.13 to go</p>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1.5" id="barwrap"><i id="bar" style="width:1.49%"></i></div>
+  </section>
+  <section class="card">
+    <div class="hold">
+      <div class="mono">P</div>
+      <div class="hold-mid">
+        <h2>PUMPCHAN</h2>
+        <div class="sub">PumpChan · <span id="qty">39.1576</span> tokens</div>
+      </div>
+      <div class="hv">
+        <div class="now" id="hold">$1.00</div>
+      </div>
+    </div>
+    <div class="pnl dn" id="pnl">−$0.36 (-26%) vs $1.36 cost</div>
+  </section>
+  <section class="card">
+    <h3>Next milestones</h3>
+    <div id="ms"><div class="ms next"><div class="ms-l"><span class="pip"></span><span class="ms-val">$2.04</span><span class="ms-tag">+50%</span></div><div class="ms-r">$1.04 to go</div></div><div class="ms soon"><div class="ms-l"><span class="pip"></span><span class="ms-val">$2.72</span><span class="ms-tag">2×</span></div><div class="ms-r">$1.72 to go</div></div><div class="ms soon"><div class="ms-l"><span class="pip"></span><span class="ms-val">$4.08</span><span class="ms-tag">3×</span></div><div class="ms-r">$3.08 to go</div></div><div class="ms soon"><div class="ms-l"><span class="pip"></span><span class="ms-val">$10.00</span><span class="ms-tag">$10</span></div><div class="ms-r">$9.00 to go</div></div><div class="ms soon"><div class="ms-l"><span class="pip"></span><span class="ms-val">$20.00</span><span class="ms-tag">$20</span></div><div class="ms-r">$19.00 to go</div></div><div class="ms soon"><div class="ms-l"><span class="pip"></span><span class="ms-val">$40.00</span><span class="ms-tag">$40</span></div><div class="ms-r">$39.00 to go</div></div><div class="ms soon"><div class="ms-l"><span class="pip"></span><span class="ms-val">$67.13</span><span class="ms-tag">Goal</span></div><div class="ms-r">$66.13 to go</div></div></div>
+  </section>
+  <details>
+    <summary>Details</summary>
+    <div class="det">
+      Deposited $67.13 total. Cash $0.00 USDC.
+      PUMPCHAN bought 2026-11-30 14:31 Madrid, cost $1.36.<br>
+      Mint <code>Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump</code><br>
+      Wallet <code>7BQKwDkic5gjQmFRJwiAr7P4KrYzAmBHUEaCv7yXb4sP</code><br>
+      Token account <code>9kzw135WZ7tAFS8wm1paj4Px9Ap5dMBojh6PoQf2n2VM</code><br>
+      PIZZA (Robinhood): Leftover still possibly in EVM wallet; price not freshly checked on 30 Nov 2026; excluded from total. SWARMCHASERS (Solana): Dust leftover last seen in earlier on-chain scans; price not freshly checked on 30 Nov 2026; excluded from total.<br><br>
+      Price from Jupiter, with a snapshot fallback if the live feed is down. This page does not predict returns.
+    </div>
+  </details>
+  <p class="foot" id="upd">Updated 2026-11-30 14:39 Madrid</p>
+</main>
+<script src="app.js?v=20261130-1439-goal65"></script>
+</body>
+</html>
